@@ -35,7 +35,7 @@ const defaultOptions: GenerateTreeOptions = {
  * @returns {string} The formatted file tree structure as a string.
  */
 export default function tree(
-	p: string,
+	p?: string,
 	options: Partial<FileTreeOptions> = {}
 ): { output: string; hiddenPaths: string[] } {
 	const {
@@ -46,6 +46,8 @@ export default function tree(
 		...defaultFileTreeOptions,
 		...options
 	}
+
+	p ??= './'
 
 	const dir = Path.resolve(p)
 	const hiddenPaths: string[] = []
